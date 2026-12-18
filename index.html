@@ -22,6 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="academic.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="jy-layout.css?v=exterior1">
 </head>
 <body>
 
@@ -57,7 +59,7 @@
 
 
 <nav id="mainNav">
-  <a class="nav-logo" href="#" onclick="transitionTo('home');return false">
+  <a class="nav-logo" href="#home" data-section="home">
     <div class="logo-wrap"><img src="assets/logo.png" alt="XW" width="491" height="491"></div>
     <div class="nav-text-block">
       <span class="nav-name">Xiaoxi Wang</span>
@@ -65,9 +67,10 @@
     </div>
   </a>
   <div class="nav-links" id="navLinks">
-    <a href="#" onclick="transitionTo('home');return false" class="nav-a" data-page="home">Work</a>
-    <a href="#" onclick="transitionTo('about');return false" class="nav-a" data-page="about">About</a>
-    <a href="#" onclick="goContact();return false" class="nav-a">Contact</a>
+    <a href="#pubs-sec" class="nav-a" data-section="pubs-sec">Research</a>
+    <a href="#work-sec" class="nav-a" data-section="work-sec">Projects</a>
+    <a href="#about" class="nav-a" data-section="about">About</a>
+    <a href="#contact-sec" class="nav-a" data-section="contact-sec">Contact</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -75,10 +78,11 @@
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#" onclick="transitionTo('home');closeMobile();return false">Work</a>
-  <a href="#" onclick="transitionTo('about');closeMobile();return false">About</a>
-  <a href="#" onclick="goContact();closeMobile();return false">Contact</a>
-</div>
+    <a href="#pubs-sec" class="nav-a" data-section="pubs-sec">Research</a>
+    <a href="#work-sec" class="nav-a" data-section="work-sec">Projects</a>
+    <a href="#about" class="nav-a" data-section="about">About</a>
+    <a href="#contact-sec" class="nav-a" data-section="contact-sec">Contact</a>
+  </div>
 
 <!-- HOME -->
 <div id="home" class="page active">
@@ -89,58 +93,65 @@
         <h1 class="ac-name">Xiaoxi Wang</h1>
         <p class="ac-role">Human Factors &middot; HCI &middot; User Research</p>
         <p class="ac-affil">Arizona State University</p>
-        <p class="ac-bio">I am a <strong>Human Systems Engineering (Human Factors / HCI)</strong> student at Arizona State University with experience in UX research, human factors, and product development, and a research focus on <strong>human factors in AI and autonomous systems</strong>. At the <strong>BELIV Lab</strong>, I work on driver distraction research with eye tracking, EDA, and a driving simulator, and authored a FURI proposal on Driver Monitoring System (DMS) warnings. I currently lead customer discovery on a <strong>Honeywell-sponsored project</strong> on preventing on-duty medical events among pilots and first responders.</p>
-        <p class="ac-award"><span class="ac-k">&#9733; Award &middot; Oct 2026</span> <strong>Grand Prize (overall winner)</strong> and <strong>Best in Immersive Experience Track</strong> at ASU ReMix the Future 2026 for <a href="#" onclick="transitionTo('tomorrow-museum');return false"><em>Tomorrow Museum</em> &rarr;</a></p>
-        <p class="ac-interests"><span class="ac-k">Focus areas</span> Human factors &middot; Human&ndash;computer interaction &middot; User research &middot; Robotics &amp; autonomous systems &middot; Product management</p>
+        <p class="ac-bio">I study <strong>Human Systems Engineering</strong> at Arizona State University. My research focuses on how people interact with AI and autonomous systems.</p>
+        <p class="ac-bio">At <strong>BELIV Lab</strong>, I use eye tracking and a driving simulator to study driver distraction. I also lead customer discovery for a <strong>Honeywell-sponsored project</strong> on preventing medical emergencies among pilots and first responders.</p>
+
+        <div class="jy-actions">
+          <a class="jy-primary" href="#about" data-section="about">About me <span>&#8599;</span></a>
+          <a class="jy-secondary" href="#work-sec" data-section="work-sec">Explore my work &darr;</a>
+        </div>
+        <div class="jy-tags" aria-label="Focus areas"><span>Human Factors</span><span>Human&ndash;Computer Interaction</span><span>User Research</span><span>Robotics &amp; Autonomous Systems</span><span>Product Management</span></div>
         <p class="ac-links">
           <a href="assets/Xiaoxi_Wang_Design_Portfolio.pdf" target="_blank">Portfolio (PDF)</a>
           <a href="#" onclick="openTranscript();return false">Transcript</a>
           <a href="mailto:XiaoxiW7@outlook.com">Email</a>
           <a href="https://www.linkedin.com/in/xiaoxi-wang-2566583a0/" target="_blank">LinkedIn</a>
-          <a href="#" onclick="transitionTo('about');return false">About &amp; Experience</a>
         </p>
       </div>
     </div>
   </section>
 
   <section class="ac-pubs" id="pubs-sec">
-    <h2 class="ac-sec-h">Publications &amp; Submissions</h2>
-    <div class="pub">
-      <img src="assets/asee-study-design.svg" alt="Planned study design: prior knowledge check, random assignment to full-text reading or AI conversational learning, self-report, then comprehension test" class="pub-thumb lightbox-trigger" width="960" height="600" loading="lazy">
-      <div class="pub-body">
-        <p class="pub-title">WIP: Comparing Actual and Perceived Learning Efficiency of AI-Mediated Conversational Learning and Full-Text Reading Among Undergraduate Engineering Students</p>
-        <p class="pub-authors"><strong>Xiaoxi Wang</strong>, Xingchen Xu</p>
-        <p class="pub-venue"><em>2027 American Society for Engineering Education (ASEE) Annual Conference &amp; Exposition</em> &middot; Work-in-progress paper <span class="pub-status">Abstract accepted</span></p>
-        <p class="pub-desc">A planned randomized study testing whether learning with an AI assistant is actually more efficient than full-text reading, and whether students can judge that efficiency accurately.</p>
-      </div>
-    </div>
-    <div class="pub">
-      <img src="assets/mars-needs-pyramid.jpg" alt="Proposed ordering of residential psychological needs on Earth and Mars" class="pub-thumb lightbox-trigger" width="1440" height="1041" loading="lazy">
-      <div class="pub-body">
-        <p class="pub-title">A Human Factors Needs Pyramid for Staged Mars Habitat Development</p>
-        <p class="pub-authors"><strong>Xiaoxi Wang</strong></p>
-        <p class="pub-venue"><em>AIAA ASCEND 2027: Accelerating Space Commerce, Exploration, and New Discovery</em> &middot; Extended abstract <span class="pub-status">Submitted</span></p>
-        <p class="pub-desc">Based on a structured review of 5,100+ Scopus records, proposes a Mars-specific hierarchy of psychological needs, from security and sleep to identity and growth, and mapping each need to three stages of habitat development.</p>
-      </div>
-    </div>
+    <div class="jy-section-head"><h2>Accepted Abstracts<span class="jy-period">.</span></h2></div>
+    <article class="abstract-entry">
+      <h3>WIP: Comparing Actual and Perceived Learning Efficiency of AI-Mediated Conversational Learning and Full-Text Reading Among Undergraduate Engineering Students</h3>
+      <p class="abstract-meta"><strong>Xiaoxi Wang</strong> and Xingchen Xu. Abstract accepted for the <em>2027 ASEE Annual Conference &amp; Exposition</em> (Work in Progress).</p>
+      <p class="abstract-summary">We designed a randomized, posttest-only experiment to compare how efficiently engineering students learned through full-text reading and AI chat. Both groups studied the same material on sleep measurement for up to 10 minutes and could finish early. Students predicted their scores before taking a quiz without access to the text or AI. We calculated learning efficiency as quiz points per minute of study and calibration bias as predicted score minus actual score. We used independent-samples <em>t</em>-tests to compare the groups on both measures and reported Cohen&rsquo;s <em>d</em> to quantify effect sizes.</p>
+    </article>
+    <article class="abstract-entry">
+      <h3>Adaptive Design of Vertical Circulation Spaces in Martian Habitats Based on Dynamic Human Body Envelopes</h3>
+      <p class="abstract-meta">Jinlin Li and <strong>Xiaoxi Wang</strong> (both corresponding authors). Abstract accepted for <em>ICES 2027</em>, Session ICES502: Space Architecture (Paper #342).</p>
+      <p class="abstract-summary">How much space do people of different ages, body dimensions, and mobility levels need to move between floors under Martian gravity (0.38&nbsp;g)? We will use a literature review and ergonomic analysis to inform kinematic models that trace how posture and movement change the space each person occupies. Using parametric design, we will compare alternative layouts for the clearance they provide, the range of occupants they accommodate, and the space they consume. Sensitivity analysis will help identify which design dimensions matter most for safety, comfort, and spatial efficiency and guide the development of conceptual prototypes.</p>
+    </article>
   </section>
 
   <section class="work" id="work-sec">
-    <div class="work-head">
-      <span class="work-label">Research &amp; Projects</span>
-      <div class="work-head-r">
-        <div class="filter-pills">
-          <button class="fpill active" data-filter="all">All</button>
+    <div class="jy-section-head">
+      <h2>Selected Research &amp; Projects<span class="jy-period">.</span></h2>
+      <span class="work-count" id="workCount">17 projects</span>
+    </div>
+    <div class="jy-filter-bar" role="group" aria-label="Filter projects">
+          <button class="fpill active" data-filter="selected">Selected</button>
+          <button class="fpill" data-filter="all">All</button>
           <button class="fpill" data-filter="research">Research</button>
           <button class="fpill" data-filter="interaction">Interaction</button>
-          <button class="fpill" data-filter="architecture">Architecture</button>
-          <button class="fpill" data-filter="design">Design</button>
-        </div>
-        <span class="work-count" id="workCount">15 projects</span>
-      </div>
+          <button class="fpill" data-filter="design">Design &amp; Architecture</button>
     </div>
     <!-- ReMix the Future 2026: Tomorrow Museum -->
-    <a class="proj-card" data-category="design" href="#" onclick="transitionTo('tomorrow-museum');return false">
+    <a class="proj-card project-study" data-featured data-category="interaction" href="#loomy" onclick="transitionTo('loomy');return false">
+      <div class="proj-img"><img src="assets/loomy-duo.png" alt="Peach and blue character designs for the paired Loomy desktop pets" loading="lazy"></div>
+      <div class="proj-info">
+        <span class="proj-num">Arizona State University &middot; Machine Learning for Media Arts &middot; 2026</span>
+        <div>
+          <h3 class="proj-title">Loomy: Giving Distance a Body</h3>
+          <p class="proj-desc">I built a pair of desktop pets that let two people share a small gesture without starting a call. A webcam captures movement, and a mouse or trackpad lets someone send a playful or comforting touch.</p>
+          <div class="proj-tags"><span class="ptag">Human–AI Interaction</span><span class="ptag">Gesture Recognition</span><span class="ptag">Prototyping</span></div>
+        </div>
+        <span class="proj-arrow">View Project &rarr;</span>
+      </div>
+    </a>
+
+    <a class="proj-card" data-featured data-category="design" href="#" onclick="transitionTo('tomorrow-museum');return false">
       <div class="proj-img">
         <img src="assets/remix-keyart.jpg" alt="Key art: The Museum of Tomorrow, Humanity Upgraded?, with four exhibit halls on consumption, data, creator and relationship culture" width="1600" height="1234" loading="lazy" style="object-position:center top">
         <span class="award-ribbon">&#9733; Grand Prize</span>
@@ -165,7 +176,7 @@
     </a>
 
     <!-- Honeywell-Sponsored: Preventing On-Duty Medical Events -->
-    <a class="proj-card" data-category="research" href="#" onclick="transitionTo('honeywell-medical');return false">
+    <a class="proj-card" data-featured data-category="research" href="#" onclick="transitionTo('honeywell-medical');return false">
       <div class="proj-img"><img src="assets/honeywell-card.jpg" alt="Honeywell-Sponsored Project, emotional journey map overview" width="900" height="506" loading="lazy"></div>
       <div class="proj-info">
         <span class="proj-num">Honeywell-Sponsored · Team Project · Ongoing</span>
@@ -202,8 +213,17 @@
       </div>
     </a>
 
+    <a class="proj-card project-study" data-category="design" href="#ice-exterior" onclick="transitionTo('ice-exterior');return false">
+      <div class="proj-img"><div class="machine-board"><img src="assets/ice-exterior-01.png" alt="Ice cream machine with an illustrated storefront" width="2964" height="1830" loading="lazy"></div></div>
+      <div class="proj-info">
+        <span class="proj-num">GSEICE &middot; 2026</span>
+        <h3 class="proj-title">Ice Cream Machine Exterior Design</h3>
+        <span class="proj-arrow">View 5 designs &rarr;</span>
+      </div>
+    </a>
+
     <!-- Autonomous Driving HCI Research -->
-    <a class="proj-card" data-category="research" href="#" onclick="transitionTo('av-research');return false">
+    <a class="proj-card" data-featured data-category="research" href="#" onclick="transitionTo('av-research');return false">
       <div class="proj-abs proj-abs--paper">
         <div class="paper-doc-wrap"><div class="paper-doc-inner">
           <h1>Match and Mismatch Between Perceived Safety and System Assessment in Autonomous Driving</h1>
@@ -470,7 +490,7 @@
     </a>
 
     <!-- Wire-Driven Robotic Instrument -->
-    <a class="proj-card" data-category="interaction" href="#" onclick="transitionTo('robotic');return false">
+    <a class="proj-card" data-featured data-category="interaction" href="#" onclick="transitionTo('robotic');return false">
       <div class="proj-img"><img src="assets/robot-wide.jpg" alt="Robotic Instrument" width="1200" height="800" loading="lazy"></div>
       <div class="proj-info">
         <span class="proj-num">Class Project · AME 494</span>
@@ -530,7 +550,7 @@
     </a>
 
     <!-- Deep Fear Inspires Space -->
-    <a class="proj-card" data-category="architecture" href="#" onclick="transitionTo('arch-fear');return false">
+    <a class="proj-card" data-category="design" href="#" onclick="transitionTo('arch-fear');return false">
       <div class="proj-img"><img src="assets/arch-fear-1.jpg" alt="Deep Fear Inspires Space" width="1146" height="683" loading="lazy"></div>
       <div class="proj-info">
         <span class="proj-num">Personal Work · Jan – Feb 2024</span>
@@ -549,7 +569,7 @@
     </a>
 
     <!-- Mind Healing Restaurant Design -->
-    <a class="proj-card" data-category="architecture" href="#" onclick="transitionTo('arch-restaurant');return false">
+    <a class="proj-card" data-featured data-category="design" href="#" onclick="transitionTo('arch-restaurant');return false">
       <div class="proj-img"><img src="assets/arch-restaurant-1.jpg" alt="Mind Healing Restaurant Design" width="1800" height="1695" loading="lazy"></div>
       <div class="proj-info">
         <span class="proj-num">Personal Work · Oct – Dec 2023</span>
@@ -568,7 +588,7 @@
     </a>
 
     <!-- City Villa -->
-    <a class="proj-card" data-category="architecture" href="#" onclick="transitionTo('arch-cityvilla');return false">
+    <a class="proj-card" data-category="design" href="#" onclick="transitionTo('arch-cityvilla');return false">
       <div class="proj-img"><img src="assets/arch-cityvilla-3.jpg" alt="City Villa" width="1800" height="1275" loading="lazy"></div>
       <div class="proj-info">
         <span class="proj-num">Personal Work · Jul – Sep 2023</span>
@@ -587,7 +607,7 @@
     </a>
 
     <!-- Hug Hug -->
-    <a class="proj-card" data-category="architecture" href="#" onclick="transitionTo('arch-hughug');return false">
+    <a class="proj-card" data-category="design" href="#" onclick="transitionTo('arch-hughug');return false">
       <div class="proj-img"><img src="assets/arch-hughug-1.jpg" alt="Hug Hug" width="1525" height="571" loading="lazy"></div>
       <div class="proj-info">
         <span class="proj-num">Personal Work · Jun – Jul 2023</span>
@@ -605,6 +625,7 @@
       </div>
     </a>
 
+    <button type="button" id="allProjects" aria-expanded="false" hidden>View all 17 projects &darr;</button>
   </section>
 
   <!-- Stats bar -->
@@ -615,36 +636,176 @@
     </div>
   </section>
 
-  <section class="contact-wrap" id="contact-sec">
-    <div>
-      <h2 class="contact-h">Contact</h2>
-      <p class="contact-p">Open to research positions and industry roles in human factors, HCI, user research, robotics and autonomous systems, and product management. Based in Phoenix, AZ.</p>
+  <section id="about" aria-label="About">
+  <!-- Timeline -->
+  <div class="timeline-wrap" id="timelineWrap">
+    <div class="timeline-header">
+      <h2>Experience<span class="jy-period">.</span></h2>
     </div>
-    <div class="c-links">
-      <a href="mailto:XiaoxiW7@outlook.com" class="c-link" data-copy="XiaoxiW7@outlook.com">
-        <span class="c-lbl">Email</span><span class="c-val">XiaoxiW7@outlook.com</span><span class="c-arr c-copy-hint">Copy →</span>
-      </a>
-      <a href="https://www.linkedin.com/in/xiaoxi-wang-2566583a0/" target="_blank" class="c-link">
-        <span class="c-lbl">LinkedIn</span><span class="c-val">Xiaoxi Wang</span><span class="c-arr">→</span>
-      </a>
-      <a href="tel:2135785667" class="c-link" data-copy="(213) 578-5667">
-        <span class="c-lbl">Phone</span><span class="c-val">(213) 578-5667</span><span class="c-arr c-copy-hint">Copy →</span>
-      </a>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Jan 2026 – Present</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body lab-experience">
+          <div>
+          <span class="tl-tag">Research</span>
+          <h3 class="tl-title">Research Assistant — BELIV Lab</h3>
+          <p class="tl-where">Arizona State University · Mesa, AZ · Faculty Mentor: Dr. Junfeng Zhao</p>
+          <p class="tl-text">Reviewed literature on EDA, eye tracking, and driver distraction; set up a Pupil Labs Neon eye tracker and Shimmer EDA sensor with the driving simulator, syncing gaze data with simulator logs, and moderated a pilot data collection session. Authored a FURI proposal (under review) on whether Driver Monitoring System warnings reduce drivers' unprompted gaze returns, supporting an Arizona Transportation Institute distracted-driving project for ADOT.</p>
+          </div>
+          <img class="lab-photo" src="assets/driving-simulator.webp" alt="Driving simulator and wearable sensors at ASU’s BELIV Lab" width="4284" height="5712" loading="lazy">
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">May 2026 – Aug 2026</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <span class="tl-tag">Industry</span>
+          <h3 class="tl-title">UX Research &amp; Program Intern — Phoenix Arts and Advocacy</h3>
+          <p class="tl-text">Ran a usability evaluation of 6 website pages, mapping the user flow from ad click to conversion; identified 11 usability issues and validated fixes in a high-fidelity prototype, 8 of which went live with a graphic designer. Led a 5-person cross-functional focus group and competitive analysis, and designed 2 A/B-tested Google Ads campaigns that increased impressions by about 45%.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">May 2025 – Aug 2025</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <span class="tl-tag">Industry</span>
+          <h3 class="tl-title">Product Manager Assistant Intern — GSEICE</h3>
+          <p class="tl-where">Guangzhou, China · business travel to the U.S. and South America</p>
+          <p class="tl-text">Drove product iteration for an AI-enabled ice cream machine, defining a cup recognition feature and designing interaction flows for 2 payment configurations with camera-trigger logic and error handling. Represented the company at 5 industry fairs in the U.S. and Brazil, visited 20+ B2B clients, and supported NSF and UL certification work. Built a troubleshooting guide for the customer service team and usage-scenario reports across 5 products for the U.S. market.</p>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <footer>
-    <div class="ft-l">
-      <div class="ft-logo"><img src="assets/logo.png" alt="XW" width="491" height="491" loading="lazy"></div>
-      <span class="ft-n">Xiaoxi Wang</span>
+  <!-- Education -->
+  <div class="timeline-wrap">
+    <div class="timeline-header">
+      <h2>Education<span class="jy-period">.</span></h2>
     </div>
-    <span class="ft-r">Engineering the Human Experience</span>
-  </footer>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Sep 2024 – Jun 2025</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <span class="tl-tag">Education</span>
+          <h3 class="tl-title">Architecture Studies</h3>
+          <p class="tl-where">Savannah College of Art and Design (SCAD) · Transferred to ASU</p>
+          <p class="tl-text">Studio-based coursework in spatial composition, form-finding, and model-making, producing a portfolio of speculative housing, hospitality, and experiential-space designs, before transferring to Arizona State University.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2025 – Expected May 2027</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body">
+          <span class="tl-tag">Education</span>
+          <h3 class="tl-title">B.S. Human Systems Engineering</h3>
+          <p class="tl-where">Arizona State University · Dean's List · GPA 3.86</p>
+          <p class="tl-text">Transferred from SCAD's architecture program. Human Factors / Human-Computer Interaction concentration — coursework in Statistics, Experimental Methods, Human-Computer Interaction, Human Factors in Transportation, Perceptual Systems, Cognitive Science, Human Systems Integration, Biology of Human Behavior, Product Design and Evaluation, Machine Learning, and Expressive Robotics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificates -->
+  <div class="certs-wrap">
+    <div class="timeline-header certs-header">
+      <h2>Awards &amp; Certificates<span class="jy-period">.</span></h2>
+    </div>
+    <p class="ac-award"><span class="ac-k">&#9733; Award &middot; Oct 2026</span> <strong>Grand Prize (overall winner)</strong> and <strong>Best in Immersive Experience Track</strong> at ASU ReMix the Future 2026 for <a href="#" onclick="transitionTo('tomorrow-museum');return false"><em>Tomorrow Museum</em> &rarr;</a></p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <img class="lightbox-trigger" src="assets/cert1.jpg" alt="Adobe Certified Professional, Visual Design Using Adobe Photoshop" width="1795" height="1385" loading="lazy">
+      </div>
+      <div class="cert-card">
+        <img class="lightbox-trigger" src="assets/cert2.png" alt="Professional Scrum Product Owner I (PSPO I) badge" width="600" height="600" loading="lazy">
+      </div>
+      <div class="cert-card">
+        <img class="lightbox-trigger" src="assets/cert-citi.jpg" alt="CITI Program completion report, Human Subjects Research: IRB Social and Behavioral Research" width="1600" height="1145" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+    <details class="home-skills">
+      <summary>Skills &amp; Tools</summary>
+      <div class="skill-groups">
+          <div class="skill-group">
+            <span class="skg-name">Research &amp; Analysis</span>
+            <div class="skg-tags">
+              <span class="ptag">Interviews</span>
+              <span class="ptag">Surveys</span>
+              <span class="ptag">Usability Testing</span>
+              <span class="ptag">Focus Groups</span>
+              <span class="ptag">Experimental Design</span>
+              <span class="ptag">Qualitative Coding</span>
+              <span class="ptag">Journey Mapping</span>
+              <span class="ptag">Literature Review</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skg-name">Data &amp; Statistics</span>
+            <div class="skg-tags">
+              <span class="ptag">Python</span>
+              <span class="ptag">SQL</span>
+              <span class="ptag">R</span>
+              <span class="ptag">SPSS</span>
+              <span class="ptag">MATLAB</span>
+              <span class="ptag">t-test · Chi-square · ANOVA</span>
+              <span class="ptag">Regression</span>
+              <span class="ptag">Power Analysis</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skg-name">Physiological Sensing</span>
+            <div class="skg-tags">
+              <span class="ptag">Pupil Labs Neon</span>
+              <span class="ptag">Shimmer EDA Sensor</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skg-name">Build &amp; Fabrication</span>
+            <div class="skg-tags">
+              <span class="ptag">Arduino</span>
+              <span class="ptag">Raspberry Pi</span>
+              <span class="ptag">Fusion 360</span>
+              <span class="ptag">Rhino</span>
+              <span class="ptag">Unity</span>
+              <span class="ptag">3D Printing</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skg-name">Design Tools</span>
+            <div class="skg-tags">
+              <span class="ptag">Figma</span>
+              <span class="ptag">Photoshop</span>
+              <span class="ptag">Illustrator</span>
+            </div>
+          </div>
+        </div>
+
+    </details>
+  </section>
+  <section class="jy-contact" id="contact-sec" aria-labelledby="contact-name">
+    <span class="jy-eyebrow">CONTACT</span>
+    <div class="jy-contact-layout">
+      <div>
+        <h2 id="contact-name">XIAOXI WANG</h2>
+        <p class="jy-contact-note">Open to research positions and industry roles in human factors, HCI, user research, robotics and autonomous systems, and product management. Based in Phoenix, AZ.</p>
+      </div>
+      <dl class="jy-contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:XiaoxiW7@outlook.com">XiaoxiW7@outlook.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:2135785667">(213) 578-5667</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/xiaoxi-wang-2566583a0/" target="_blank" rel="noopener noreferrer">Xiaoxi Wang</a></dd></div>
+        <div><dt>Transcript</dt><dd><a href="#" onclick="openTranscript();return false">GPA 3.86 &middot; Dean&rsquo;s List</a></dd></div>
+      </dl>
+    </div>
+    <footer class="jy-footer"><span>&copy; 2026 XIAOXI WANG</span><a href="#home" data-section="home">BACK TO TOP &uarr;</a></footer>
+  </section>
 </div>
 
 <!-- PROJECT DETAIL: Honeywell-Sponsored Research -->
 <div id="honeywell-medical" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Honeywell-Sponsored — UX Research</p>
@@ -842,7 +1003,7 @@
 
 <!-- PROJECT DETAIL -->
 <div id="robotic" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Build</p>
@@ -913,171 +1074,9 @@
   </footer>
 </div>
 
-<!-- ABOUT -->
-<div id="about" class="page">
-  <div class="about-split">
-    <div class="about-photo">
-      <img src="assets/portrait.jpg" alt="Xiaoxi Wang" width="900" height="1140" loading="lazy">
-    </div>
-    <div class="about-content">
-      <span class="at-tag">About</span>
-      <h1 class="at-h">Human Factors &amp; HCI &middot; <em>Builder</em></h1>
-      <p class="at-p">I'm a <strong>Human Systems Engineering (Human Factors / Human-Computer Interaction) student</strong> with a background spanning architecture, UX, and hands-on prototyping.</p>
-      <p class="at-p">At the <strong>BELIV Lab at ASU</strong>, I work on driver distraction research — eye tracking and EDA with a driving simulator — and authored a FURI proposal on Driver Monitoring System warnings.</p>
-      <div class="sk-sec">
-        <span class="sk-lbl">Skills</span>
-        <div class="skill-groups">
-          <div class="skill-group">
-            <span class="skg-name">Research &amp; Analysis</span>
-            <div class="skg-tags">
-              <span class="ptag">Interviews</span>
-              <span class="ptag">Surveys</span>
-              <span class="ptag">Usability Testing</span>
-              <span class="ptag">Focus Groups</span>
-              <span class="ptag">Experimental Design</span>
-              <span class="ptag">Qualitative Coding</span>
-              <span class="ptag">Journey Mapping</span>
-              <span class="ptag">Literature Review</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <span class="skg-name">Data &amp; Statistics</span>
-            <div class="skg-tags">
-              <span class="ptag">Python</span>
-              <span class="ptag">SQL</span>
-              <span class="ptag">R</span>
-              <span class="ptag">SPSS</span>
-              <span class="ptag">MATLAB</span>
-              <span class="ptag">t-test · Chi-square · ANOVA</span>
-              <span class="ptag">Regression</span>
-              <span class="ptag">Power Analysis</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <span class="skg-name">Physiological Sensing</span>
-            <div class="skg-tags">
-              <span class="ptag">Pupil Labs Neon</span>
-              <span class="ptag">Shimmer EDA Sensor</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <span class="skg-name">Build &amp; Fabrication</span>
-            <div class="skg-tags">
-              <span class="ptag">Arduino</span>
-              <span class="ptag">Raspberry Pi</span>
-              <span class="ptag">Fusion 360</span>
-              <span class="ptag">Rhino</span>
-              <span class="ptag">Unity</span>
-              <span class="ptag">3D Printing</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <span class="skg-name">Design Tools</span>
-            <div class="skg-tags">
-              <span class="ptag">Figma</span>
-              <span class="ptag">Photoshop</span>
-              <span class="ptag">Illustrator</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Timeline -->
-  <div class="timeline-wrap" id="timelineWrap">
-    <div class="timeline-header">
-      <span class="dsec-lbl">Experience</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date">Jan 2026 – Present</div>
-        <div class="tl-line"><div class="tl-dot"></div></div>
-        <div class="tl-body">
-          <span class="tl-tag">Research</span>
-          <h3 class="tl-title">Research Assistant — BELIV Lab</h3>
-          <p class="tl-where">Arizona State University · Mesa, AZ · Faculty Mentor: Dr. Junfeng Zhao</p>
-          <p class="tl-text">Reviewed literature on EDA, eye tracking, and driver distraction; set up a Pupil Labs Neon eye tracker and Shimmer EDA sensor with the driving simulator, syncing gaze data with simulator logs, and moderated a pilot data collection session. Authored a FURI proposal (under review) on whether Driver Monitoring System warnings reduce drivers' unprompted gaze returns, supporting an Arizona Transportation Institute distracted-driving project for ADOT.</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">May 2026 – Aug 2026</div>
-        <div class="tl-line"><div class="tl-dot"></div></div>
-        <div class="tl-body">
-          <span class="tl-tag">Industry</span>
-          <h3 class="tl-title">UX Research &amp; Program Intern — Phoenix Arts and Advocacy</h3>
-          <p class="tl-text">Ran a usability evaluation of 6 website pages, mapping the user flow from ad click to conversion; identified 11 usability issues and validated fixes in a high-fidelity prototype, 8 of which went live with a graphic designer. Led a 5-person cross-functional focus group and competitive analysis, and designed 2 A/B-tested Google Ads campaigns that increased impressions by about 45%.</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">May 2025 – Aug 2025</div>
-        <div class="tl-line"><div class="tl-dot"></div></div>
-        <div class="tl-body">
-          <span class="tl-tag">Industry</span>
-          <h3 class="tl-title">Product Manager Assistant Intern — GSEICE</h3>
-          <p class="tl-where">Guangzhou, China · business travel to the U.S. and South America</p>
-          <p class="tl-text">Drove product iteration for an AI-enabled ice cream machine, defining a cup recognition feature and designing interaction flows for 2 payment configurations with camera-trigger logic and error handling. Represented the company at 5 industry fairs in the U.S. and Brazil, visited 20+ B2B clients, and supported NSF and UL certification work. Built a troubleshooting guide for the customer service team and usage-scenario reports across 5 products for the U.S. market.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Education -->
-  <div class="timeline-wrap">
-    <div class="timeline-header">
-      <span class="dsec-lbl">Education</span>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date">Sep 2024 – Jun 2025</div>
-        <div class="tl-line"><div class="tl-dot"></div></div>
-        <div class="tl-body">
-          <span class="tl-tag">Education</span>
-          <h3 class="tl-title">Architecture Studies</h3>
-          <p class="tl-where">Savannah College of Art and Design (SCAD) · Transferred to ASU</p>
-          <p class="tl-text">Studio-based coursework in spatial composition, form-finding, and model-making, producing a portfolio of speculative housing, hospitality, and experiential-space designs, before transferring to Arizona State University.</p>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2025 – Expected May 2027</div>
-        <div class="tl-line"><div class="tl-dot"></div></div>
-        <div class="tl-body">
-          <span class="tl-tag">Education</span>
-          <h3 class="tl-title">B.S. Human Systems Engineering</h3>
-          <p class="tl-where">Arizona State University · Dean's List · GPA 3.86</p>
-          <p class="tl-text">Transferred from SCAD's architecture program. Human Factors / Human-Computer Interaction concentration — coursework in Statistics, Experimental Methods, Human-Computer Interaction, Human Factors in Transportation, Perceptual Systems, Cognitive Science, Human Systems Integration, Biology of Human Behavior, Product Design and Evaluation, Machine Learning, and Expressive Robotics.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Certificates -->
-  <div class="certs-wrap">
-    <div class="timeline-header certs-header">
-      <span class="dsec-lbl">Certificates</span>
-    </div>
-    <div class="certs-grid">
-      <div class="cert-card">
-        <img class="lightbox-trigger" src="assets/cert1.jpg" alt="Adobe Certified Professional, Visual Design Using Adobe Photoshop" width="1795" height="1385" loading="lazy">
-      </div>
-      <div class="cert-card">
-        <img class="lightbox-trigger" src="assets/cert2.png" alt="Professional Scrum Product Owner I (PSPO I) badge" width="600" height="600" loading="lazy">
-      </div>
-      <div class="cert-card">
-        <img class="lightbox-trigger" src="assets/cert-citi.jpg" alt="CITI Program completion report, Human Subjects Research: IRB Social and Behavioral Research" width="1600" height="1145" loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="ft-l"><div class="ft-logo"><img src="assets/logo.png" alt="XW" width="491" height="491" loading="lazy"></div><span class="ft-n">Xiaoxi Wang</span></div>
-    <span class="ft-r">Engineering the Human Experience</span>
-  </footer>
-</div>
-
 <!-- AV RESEARCH -->
 <div id="av-research" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · HCI Research</p>
@@ -1173,7 +1172,7 @@
 
 <!-- PILOT MONITORING -->
 <div id="pilot-monitoring" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Research Analysis</p>
@@ -1262,7 +1261,7 @@
 
 <!-- OURA HSI -->
 <div id="oura-hsi" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · HSI Evaluation</p>
@@ -1407,7 +1406,7 @@
 
 <!-- ROBOT PERCEPTION -->
 <div id="robot-perception" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Research Paper</p>
@@ -1510,7 +1509,7 @@
 
 <!-- AI VISION ASSIST SMART GLASSES -->
 <div id="ai-glasses" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Build</p>
@@ -1564,14 +1563,45 @@
 </div>
 
 <!-- PROJECT DETAIL: GSEICE Interaction Design -->
+<div id="loomy" class="page study-page">
+  <div class="back"><a href="#work-sec" data-section="work-sec">&larr; Back to Work</a></div>
+  <article>
+    <header><p>Arizona State University &middot; Machine Learning for Media Arts &middot; 2026</p><h1>Loomy: Giving Distance a Body</h1><p>I built a pair of desktop pets that let two people share a small gesture without starting a call. A webcam captures movement, and a mouse or trackpad lets someone send a playful or comforting touch.</p></header>
+    <figure><img class="lightbox-trigger" src="assets/loomy-duo.png" alt="Peach and blue character designs for the paired Loomy desktop pets" loading="lazy"></figure>
+    <section><h2>How a gesture travels</h2>
+    <p>When one person raises a hand for a high five, Loomy translates that movement into a character animation on the other computer. The two computers exchange landmark coordinates so neither person has to share a live video feed.</p>
+    <p>I used MediaPipe and face-api.js alongside three models I trained. Two nearest-neighbor classifiers recognize gestures and distinguish sitting from standing. A small neural network uses ten features of a mouse stroke, including speed, duration and changes in direction, to classify touch as comforting, playful or affectionate.</p></section>
+    <section><h2>Testing on an unfamiliar person</h2>
+    <p>Using 2,045 poses from 30 people in the MSRC-12 dataset, I trained each model on 29 people and tested it on the person left out. I repeated this for every participant. The nearest-neighbor model achieved a macro-F1 score of 0.97 for upper-body gestures in 2D, compared with 0.74 for hand-written rules.</p></section>
+    <figure><img class="lightbox-trigger" src="assets/loomy-models.png" alt="Leave-one-person-out comparison of gesture recognition models for 2D upper body and 3D full body inputs" loading="lazy"></figure>
+    <section><h2>What changed at a desk</h2>
+    <p>The dataset captured people standing in front of a Kinect. In an informal trial with a friend on two computers, the characters followed our gaze more reliably than our seated body movements. A useful next test would compare gesture recognition across different webcam angles and seated postures.</p></section>
+    <a href="#work-sec" data-section="work-sec">&larr; Back to Work</a>
+  </article>
+</div>
+
+<div id="ice-exterior" class="page study-page">
+  <div class="back"><a href="#work-sec" data-section="work-sec">&larr; Back to Work</a></div>
+  <article>
+    <h1>Ice Cream Machine Exterior Design</h1>
+    <figure><figcaption>01</figcaption><div class="machine-board"><img src="assets/ice-exterior-01.png" width="2964" height="1830" alt="Illustrated ice cream shop with striped awnings, left, front and right views" loading="lazy"></div></figure>
+    <figure><figcaption>02</figcaption><div class="machine-board"><img src="assets/ice-exterior-02.png" width="2964" height="1830" alt="Pink newspaper layout, left, front and right views" loading="lazy"></div></figure>
+    <figure><figcaption>03</figcaption><div class="machine-board"><img src="assets/ice-exterior-03.png" width="2964" height="1830" alt="Red and white stripes with teal lettering, left, front and right views" loading="lazy"></div></figure>
+    <figure><figcaption>04</figcaption><div class="machine-board"><img src="assets/ice-exterior-04.png" width="2964" height="1830" alt="Comic panels in red, blue and yellow, left, front and right views" loading="lazy"></div></figure>
+    <figure><figcaption>05</figcaption><div class="machine-board"><img src="assets/ice-exterior-05.png" width="2964" height="1830" alt="Mint green laboratory illustration, left, front and right views" loading="lazy"></div></figure>
+    <a href="#gseice-icecream" onclick="transitionTo('gseice-icecream');return false">Touchscreen interaction design &rarr;</a>
+  </article>
+</div>
+
 <div id="gseice-icecream" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Industry Internship — Interaction Design</p>
       <h1 class="dh-title">Self-Serve Ice Cream Machine — Interaction Design</h1>
       <p class="dh-desc">During a summer internship at GSEICE, I designed the full touchscreen interaction flow for a self-service ice cream vending machine — mapping every screen a customer sees from the idle welcome carousel through container detection, payment, cooling, and dispensing, along with the fault states and edge cases an unattended machine has to handle on its own.</p>
-      <div class="dh-meta">
+      <a class="related-study" href="#ice-exterior" onclick="transitionTo('ice-exterior');return false">View exterior designs &rarr;</a>
+        <div class="dh-meta">
         <div><p class="dm-k">Duration</p><p class="dm-v">May – Aug 2025</p></div>
         <div><p class="dm-k">Type</p><p class="dm-v">Industry Internship · GSEICE</p></div>
         <div><p class="dm-k">Tools</p><p class="dm-v">Figma · Adobe Photoshop</p></div>
@@ -1661,7 +1691,7 @@
 
 <!-- PROJECT DETAIL: Architecture Design Portfolio -->
 <div id="arch-hughug" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Architecture — Concept Photography &amp; Form Study</p>
@@ -1724,7 +1754,7 @@
 
 <!-- PROJECT DETAIL -->
 <div id="arch-cityvilla" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Architecture — Housing</p>
@@ -1803,7 +1833,7 @@
 
 <!-- PROJECT DETAIL -->
 <div id="arch-restaurant" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Architecture — Hospitality</p>
@@ -1822,9 +1852,9 @@
   <div class="dsec">
     <span class="dsec-lbl">Research — Vitality Under Continuous Work</span>
     <p class="tl-text" style="max-width:580px">On a regular schedule, people stay fully energized — a normal vitality curve rises and falls with rest. Long, uninterrupted work produces a different curve: low efficiency, impaired thinking, and a long repair period afterward. The bottleneck isn't sleep, it's information processing capacity — so the question becomes whether a designed space can reshape that curve directly.</p>
-    <div class="photo-grid pg-full">
-      <div class="pc" style="max-width:900px;aspect-ratio:1600/374"><img src="assets/arch-restaurant-research-banner.jpg" alt="Research illustration banner" class="lightbox-trigger" width="1600" height="374" loading="lazy"><div class="pc-cap">Research</div></div>
-      <div class="pc" style="max-width:900px;aspect-ratio:1600/446"><img src="assets/arch-restaurant-vitality-curves.jpg" alt="Vitality curves, regular rhythm vs continuous work vs space-adjusted" class="lightbox-trigger" width="1600" height="446" loading="lazy"><div class="pc-cap">Regular rhythm · space-adjusted curve · continuous-work breakdown</div></div>
+    <div class="photo-grid pg-full jy-pair">
+      <div class="pc" style="aspect-ratio:1987/516"><img src="assets/arch-restaurant-research-banner.jpg?v=2" alt="Research illustration banner" class="lightbox-trigger" width="1987" height="516" loading="lazy"><div class="pc-cap">Research</div></div>
+      <div class="pc" style="aspect-ratio:1987/553"><img src="assets/arch-restaurant-vitality-curves.jpg?v=2" alt="Vitality curves, regular rhythm vs continuous work vs space-adjusted" class="lightbox-trigger" width="1987" height="553" loading="lazy"><div class="pc-cap">Regular rhythm · space-adjusted curve · continuous-work breakdown</div></div>
     </div>
   </div>
 
@@ -1878,7 +1908,7 @@
 
 <!-- PROJECT DETAIL -->
 <div id="arch-fear" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Project · Architecture — Installation</p>
@@ -1949,7 +1979,7 @@
 
 <!-- PROJECT DETAIL: ReMix the Future 2026 / Tomorrow Museum -->
 <div id="tomorrow-museum" class="page film-page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
 
   <div class="film-hero">
     <div class="film-video-wrap film-video-banner">
@@ -2036,7 +2066,7 @@
 
 <!-- PROJECT DETAIL -->
 <div id="behind-architecture" class="page film-page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
 
   <div class="film-hero">
     <div class="film-video-wrap">
@@ -2120,7 +2150,7 @@
 
 <!-- PROJECT DETAIL -->
 <div id="studio-work" class="page">
-  <div class="back"><a href="#" onclick="transitionTo('home');return false">← Back to Work</a></div>
+  <div class="back"><a href="#work-sec" data-section="work-sec">← Back to Work</a></div>
   <div class="dh">
     <div class="dh-l">
       <p class="dh-eyebrow">Personal Work · 2023–2024</p>
@@ -2196,6 +2226,6 @@
   <img class="lb-img" id="lbImg" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=exterior1"></script>
 </body>
 </html>

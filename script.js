@@ -66,47 +66,31 @@ function _show(id) {
   const ind = document.getElementById('scrollInd');
   if (ind) ind.style.opacity = id === 'home' ? '1' : '0.3';
 
-  document.querySelectorAll('.nav-a[data-page]').forEach(a => {
-    a.classList.toggle('active', a.dataset.page === id);
+}
+
+const sections = new Set(['home','pubs-sec','work-sec','about','contact-sec']);
+function navigateTo(id, smooth = false) {
+  const target = document.getElementById(id);
+  if (!sections.has(id)) {
+    _show(target?.classList.contains('page') ? id : 'home');
+    return;
+  }
+  if (currentPage !== 'home') _show('home');
+  const behavior = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant';
+  if (id === 'home') window.scrollTo({top:0,behavior});
+  else target.scrollIntoView({behavior});
+}
+document.querySelectorAll('[data-section]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    closeMobile();
+    const id = link.dataset.section;
+    if (location.hash !== '#'+id) history.pushState({page:id}, '', '#'+id);
+    navigateTo(id,true);
   });
-
-  if (id === 'about') {
-    setTimeout(triggerTimeline, 200);
-  }
-}
-
-// Browser back/forward button support
-window.addEventListener('popstate', e => {
-  const id = (e.state && e.state.page) ? e.state.page : 'home';
-  const overlay = document.getElementById('pageOverlay');
-  overlay.classList.add('active');
-  setTimeout(() => {
-    _show(id);
-    setTimeout(() => overlay.classList.remove('active'), 60);
-  }, 260);
 });
-
-// Honor a deep link already in the URL (e.g. shared link to #av-research)
-// instead of always resetting to home, while still seeding history state
-// so back/forward works from the first page too.
-(function initialRoute() {
-  const requestedId = (location.hash || '#home').slice(1);
-  const target = document.getElementById(requestedId);
-  const id = (target && target.classList.contains('page')) ? requestedId : 'home';
-  if (id !== 'home') _show(id);
-  history.replaceState({ page: id }, '', '#' + id);
-})();
-
-function goContact() {
-  if (currentPage !== 'home') {
-    transitionTo('home');
-    setTimeout(() => document.getElementById('contact-sec').scrollIntoView({ behavior:'smooth' }), 450);
-  } else {
-    document.getElementById('contact-sec').scrollIntoView({ behavior:'smooth' });
-  }
-}
-
-// ── MOBILE MENU ───────────────────────────────────────────────────────────────
+window.addEventListener('popstate', () => navigateTo(location.hash.slice(1) || 'home'));
 const hamburger  = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
 
@@ -178,26 +162,40 @@ function animateCount(el) {
 // ── FILTER PILLS ─────────────────────────────────────────────────────────────
 const workCount = document.getElementById('workCount');
 
-function updateWorkCount() {
-  const n = document.querySelectorAll('.proj-card:not(.filtered)').length;
-  if (workCount) workCount.textContent = String(n).padStart(2, '0') + ' projects';
-}
-
-document.querySelectorAll('.fpill').forEach(pill => {
-  pill.addEventListener('click', () => {
-    document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    const filter = pill.dataset.filter;
-    document.querySelectorAll('.proj-card').forEach(card => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('filtered', !match);
-      if (match) card.classList.add('visible');
-    });
-    updateWorkCount();
+const cards = [...document.querySelectorAll('.proj-card')];
+const expandProjects = document.getElementById('allProjects');
+let expanded = false;
+let category = 'all';
+function renderProjects() {
+  const all = category === 'all';
+  let count = 0;
+  cards.forEach(card => {
+    const show = all ? expanded || card.hasAttribute('data-featured') : card.dataset.category === category;
+    card.classList.toggle('filtered', !show);
+    if (show) count++;
   });
+  workCount.textContent = all && !expanded ? count + ' of ' + cards.length + ' projects' : count + ' projects';
+  expandProjects.hidden = !all;
+  expandProjects.textContent = expanded ? 'Show selected projects ↑' : 'View all ' + cards.length + ' projects ↓';
+  expandProjects.setAttribute('aria-expanded',String(expanded));
+  document.querySelectorAll('.fpill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === (all && !expanded ? 'selected' : category));
+    btn.setAttribute('aria-pressed',String(btn.dataset.filter === (all && !expanded ? 'selected' : category)));
+  });
+}
+document.querySelectorAll('.fpill').forEach(btn => btn.addEventListener('click', () => {
+  expanded = btn.dataset.filter === 'all';
+  category = btn.dataset.filter === 'selected' ? 'all' : btn.dataset.filter;
+  renderProjects();
+}));
+expandProjects.addEventListener('click', () => {
+  expanded = !expanded;
+  renderProjects();
+  if (!expanded) navigateTo('work-sec');
 });
+renderProjects();
+navigateTo(location.hash.slice(1) || 'home');
 
-// ── PAPER PREVIEW SCROLL ─────────────────────────────────────────────────────
 document.querySelectorAll('.proj-abs--paper').forEach(wrap => {
   const doc = wrap.querySelector('.paper-doc-wrap');
   const cap = wrap.querySelector('.paper-scroll-cap');
@@ -234,16 +232,6 @@ if (typingWrap) {
 }
 
 // ── TIMELINE ──────────────────────────────────────────────────────────────────
-let timelineAnimated = false;
-function triggerTimeline() {
-  if (timelineAnimated) return;
-  timelineAnimated = true;
-  document.querySelectorAll('.tl-item').forEach((item, i) => {
-    setTimeout(() => item.classList.add('visible'), i * 160);
-  });
-}
-
-// ── TOAST ─────────────────────────────────────────────────────────────────────
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg;
