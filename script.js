@@ -163,58 +163,24 @@ function animateCount(el) {
 const workCount = document.getElementById('workCount');
 
 const cards = [...document.querySelectorAll('.proj-card')];
-const expandProjects = document.getElementById('allProjects');
-let expanded = false;
-let category = 'all';
-function renderProjects() {
-  const all = category === 'all';
+const projectFilters = document.querySelectorAll('.fpill');
+function renderProjects(category) {
   let count = 0;
   cards.forEach(card => {
-    const show = all ? expanded || card.hasAttribute('data-featured') : card.dataset.category === category;
+    const show = category === 'all' || card.dataset.category === category;
     card.classList.toggle('filtered', !show);
     if (show) count++;
   });
-  workCount.textContent = all && !expanded ? count + ' of ' + cards.length + ' projects' : count + ' projects';
-  expandProjects.hidden = !all;
-  expandProjects.textContent = expanded ? 'Show selected projects ↑' : 'View all ' + cards.length + ' projects ↓';
-  expandProjects.setAttribute('aria-expanded',String(expanded));
-  document.querySelectorAll('.fpill').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.filter === (all && !expanded ? 'selected' : category));
-    btn.setAttribute('aria-pressed',String(btn.dataset.filter === (all && !expanded ? 'selected' : category)));
+  workCount.textContent = count + ' projects';
+  projectFilters.forEach(btn => {
+    const active = btn.dataset.filter === category;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
-document.querySelectorAll('.fpill').forEach(btn => btn.addEventListener('click', () => {
-  expanded = btn.dataset.filter === 'all';
-  category = btn.dataset.filter === 'selected' ? 'all' : btn.dataset.filter;
-  renderProjects();
-}));
-expandProjects.addEventListener('click', () => {
-  expanded = !expanded;
-  renderProjects();
-  if (!expanded) navigateTo('work-sec');
-});
-renderProjects();
+projectFilters.forEach(btn => btn.addEventListener('click', () => renderProjects(btn.dataset.filter)));
+renderProjects('all');
 navigateTo(location.hash.slice(1) || 'home');
-
-document.querySelectorAll('.proj-abs--paper').forEach(wrap => {
-  const doc = wrap.querySelector('.paper-doc-wrap');
-  const cap = wrap.querySelector('.paper-scroll-cap');
-  if (!doc || !cap) return;
-  let scrollPx = 0;
-
-  const setScroll = (px) => {
-    scrollPx = Math.max(0, px);
-    doc.style.top = `-${scrollPx * 2}px`;
-  };
-
-  cap.addEventListener('wheel', e => {
-    e.preventDefault();
-    e.stopPropagation();
-    setScroll(scrollPx + e.deltaY * 0.65);
-  }, { passive: false });
-
-  cap.addEventListener('mouseleave', () => { setScroll(0); });
-});
 
 // ── TYPING WRAP PARALLAX ─────────────────────────────────────────────────────
 const typingWrap = document.querySelector('.hero-typing-wrap');
@@ -493,3 +459,11 @@ if (canvas) {
   }
   draw();
 }
+
+document.querySelectorAll('.rc-contents button').forEach(button => {
+  button.addEventListener('click', () => {
+    const section = document.getElementById(button.getAttribute('aria-controls'));
+    section.focus({preventScroll:true});
+    section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+});
